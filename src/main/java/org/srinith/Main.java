@@ -1,0 +1,32 @@
+package org.srinith;
+
+import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+
+public class Main {
+    public static void main(String[] args) {
+        String apiKey = System.getenv("OPENAI_API_KEY");
+
+        SystemMessage systemMessage = SystemMessage.systemMessage(
+                "You are an experienced Java instructor." +
+                        "Explain concepts in simple words with examples in short."
+        );
+
+        UserMessage userMessage = UserMessage.userMessage("Explain dependency injection");
+
+        OpenAiChatModel model = OpenAiChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("gpt-4o-mini")
+                .temperature(0.4)
+                .maxCompletionTokens(300)
+                .build();
+
+        // String answer = model.chat("Tell me about Langchain4j in short ");
+
+        ChatResponse chatResponse = model.chat(systemMessage, userMessage);
+        String answer = chatResponse.aiMessage().text();
+        System.out.println(answer);
+    }
+}
