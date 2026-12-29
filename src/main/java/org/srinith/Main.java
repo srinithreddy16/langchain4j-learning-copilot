@@ -23,7 +23,7 @@ public class Main {
                 .maxCompletionTokens(300)
                 .build();
 
-        // String answer = model.chat("Tell me about Langchain4j in short ");
+        // String answer = model.chat(" Tell me about Langchain4j in short ");
 
         ChatResponse chatResponse = model.chat(systemMessage, userMessage);
         String answer = chatResponse.aiMessage().text();
