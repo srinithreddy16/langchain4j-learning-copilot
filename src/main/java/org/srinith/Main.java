@@ -4,17 +4,18 @@ import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.service.AiServices;
 
 public class Main {
     public static void main(String[] args) {
         String apiKey = System.getenv("OPENAI_API_KEY");
 
-        SystemMessage systemMessage = SystemMessage.systemMessage(
-                "You are an experienced Java instructor." +
-                        "Explain concepts in simple words with examples in short."
-        );
-
-        UserMessage userMessage = UserMessage.userMessage("Explain dependency injection");
+//        SystemMessage systemMessage = SystemMessage.systemMessage(
+//                "You are an experienced Java instructor." +
+//                        "Explain concepts in simple words with examples in short."
+//        );
+//
+//        UserMessage userMessage = UserMessage.userMessage("Explain dependency injection");
 
         OpenAiChatModel model = OpenAiChatModel.builder()
                 .apiKey(apiKey)
@@ -25,8 +26,14 @@ public class Main {
 
         // String answer = model.chat(" Tell me about Langchain4j in short ");
 
-        ChatResponse chatResponse = model.chat(systemMessage, userMessage);
-        String answer = chatResponse.aiMessage().text();
+        //ChatResponse chatResponse = model.chat(systemMessage, userMessage);
+        //String answer = chatResponse.aiMessage().text();
+        JavaAssistant assistant = AiServices.builder(JavaAssistant.class)
+                .chatModel(model)
+                .build();
+
+        String answer=assistant.explain("Dependency injection");
+
         System.out.println(answer);
     }
 }
